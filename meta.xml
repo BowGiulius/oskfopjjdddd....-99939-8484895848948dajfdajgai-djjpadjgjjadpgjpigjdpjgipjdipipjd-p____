@@ -1,0 +1,258 @@
+<meta>
+    <info description="object replace" name="objreplace" type="script" version="1.1" author="Fanta" />
+    <min_mta_version client="1.6.0-9.22470" server="1.6.0-9.22470" />
+    <download_priority_group>-1</download_priority_group>
+
+    <!-- data.lua: dati statici (lista IDE, mappe, sostituzioni manuali), gira su server e client -->
+    <script type="shared" src="data.lua" cache="false" />
+    <!-- server.lua: tiene sincronizzato questo meta.xml con i file reali su disco e riavvia il resource da solo -->
+    <script type="server" src="server.lua" />
+    <!-- client.lua: applica le sostituzioni con le funzioni engine* -->
+    <script type="client" src="client.lua" />
+    <!-- shader condiviso per le sostituzioni fx/*.png via engineApplyShaderToWorldTexture -->
+    <file src="shader/texreplace.fx" />
+
+    <!--
+        Richiede il permesso per potersi riavviare da sola quando server.lua
+        aggiorna meta.xml. Il server admin deve approvarla una volta sola.
+    -->
+    <aclrequest>
+        <right name="function.restartResource" access="true"></right>
+    </aclrequest>
+
+    <!--
+        Elenco file generato automaticamente da server.lua: NON modificare a
+        mano, viene riscritto ad ogni scansione (avvio resource o autoscan
+        periodico). Aggiungi/rimuovi semplicemente i file nelle cartelle
+        obj/, skirts/, col/, ipl/, ide/, fx/: se ne accorge da solo ed il
+        resource si riavvia automaticamente. Per fx/ il nome del png deve
+        coincidere col nome della texture originale del gioco (vedi client.lua).
+    -->
+    <file type="client" src="col/beach1a1_las.col" />
+    <file type="client" src="col/cs_landbit_21.col" />
+    <file type="client" src="col/daisy.col" />
+    <file type="client" src="col/lan2_1.col" />
+    <file type="client" src="col/lan2_3.col" />
+    <file type="client" src="col/las2_2.col" />
+    <file type="client" src="col/lodch1a1_las01.col" />
+    <file type="client" src="col/ryder_holes.col" />
+    <file type="client" src="col/vinesign1_cunte01.col" />
+    <file type="client" src="ide/daisy.ide" />
+    <file type="client" src="ipl/chilliadM.IPL" />
+    <file type="client" src="ipl/daisy.IPL" />
+    <file type="client" src="ipl/islandhouse.IPL" />
+    <file type="client" src="obj/airoads_las.txd" />
+    <file type="client" src="obj/airport2.txd" />
+    <file type="client" src="obj/airport_las.txd" />
+    <file type="client" src="obj/airprtrunway_las.txd" />
+    <file type="client" src="obj/barrio1_lae.txd" />
+    <file type="client" src="obj/baybridge1_sfse.dff" />
+    <file type="client" src="obj/baybridge2_sfse.dff" />
+    <file type="client" src="obj/baybridge3_sfse.dff" />
+    <file type="client" src="obj/baybridge4_sfse.dff" />
+    <file type="client" src="obj/bchcostrd6_las2.dff" />
+    <file type="client" src="obj/beach1a1_las.dff" />
+    <file type="client" src="obj/beach_las.txd" />
+    <file type="client" src="obj/beachball.dff" />
+    <file type="client" src="obj/beachball.txd" />
+    <file type="client" src="obj/boigas_sfe.txd" />
+    <file type="client" src="obj/boigas_sfw.txd" />
+    <file type="client" src="obj/bs_sfs.txd" />
+    <file type="client" src="obj/burger_tray.txd" />
+    <file type="client" src="obj/burgsh01_law.txd" />
+    <file type="client" src="obj/carlspics.txd" />
+    <file type="client" src="obj/civic03_lan.txd" />
+    <file type="client" src="obj/cj_banner2.txd" />
+    <file type="client" src="obj/cj_bar.txd" />
+    <file type="client" src="obj/cj_burg_sign.txd" />
+    <file type="client" src="obj/cj_burg_sign2.txd" />
+    <file type="client" src="obj/cj_coin_op.dff" />
+    <file type="client" src="obj/cj_coin_op.txd" />
+    <file type="client" src="obj/cj_coin_op_1.dff" />
+    <file type="client" src="obj/cj_coin_op_2.dff" />
+    <file type="client" src="obj/cj_coin_op_3.dff" />
+    <file type="client" src="obj/cj_commercial.txd" />
+    <file type="client" src="obj/cj_dyn_prop.txd" />
+    <file type="client" src="obj/cj_ext_vend.txd" />
+    <file type="client" src="obj/cj_ext_vend2.txd" />
+    <file type="client" src="obj/cj_ff.txd" />
+    <file type="client" src="obj/cj_ff_acc1.txd" />
+    <file type="client" src="obj/cj_games.txd" />
+    <file type="client" src="obj/cj_shtrolly.dff" />
+    <file type="client" src="obj/coast_las2.txd" />
+    <file type="client" src="obj/cs_landbit_21.dff" />
+    <file type="client" src="obj/cs_mountain.txd" />
+    <file type="client" src="obj/cunte_wires.txd" />
+    <file type="client" src="obj/cunteroads1.txd" />
+    <file type="client" src="obj/cunteroads2.txd" />
+    <file type="client" src="obj/cunteroads3.txd" />
+    <file type="client" src="obj/cunteroads4.txd" />
+    <file type="client" src="obj/cunteroads5.txd" />
+    <file type="client" src="obj/cunteroads6.txd" />
+    <file type="client" src="obj/daisy.txd" />
+    <file type="client" src="obj/daisy1.dff" />
+    <file type="client" src="obj/daisy2.dff" />
+    <file type="client" src="obj/docks2_las2.txd" />
+    <file type="client" src="obj/docks_las2.txd" />
+    <file type="client" src="obj/dr_gsstudio.txd" />
+    <file type="client" src="obj/eastlstr_lae2.txd" />
+    <file type="client" src="obj/ferry_building.txd" />
+    <file type="client" src="obj/ferybuild_1.dff" />
+    <file type="client" src="obj/firehouse_sfse.txd" />
+    <file type="client" src="obj/fosterroads_sfse.txd" />
+    <file type="client" src="obj/freeway2_las.txd" />
+    <file type="client" src="obj/freeway2_las2.txd" />
+    <file type="client" src="obj/freeway6_lan2.dff" />
+    <file type="client" src="obj/freeway7_lan2.dff" />
+    <file type="client" src="obj/freeway_las.txd" />
+    <file type="client" src="obj/gb_foodwrap01.txd" />
+    <file type="client" src="obj/gb_kitchtake.txd" />
+    <file type="client" src="obj/gb_takeaway01.txd" />
+    <file type="client" src="obj/genroads_sfse.txd" />
+    <file type="client" src="obj/goldengate_sfw.txd" />
+    <file type="client" src="obj/griffobs_las.txd" />
+    <file type="client" src="obj/ground4_las.txd" />
+    <file type="client" src="obj/gta_potplantsaa.txd" />
+    <file type="client" src="obj/gta_tree_bevhills.txd" />
+    <file type="client" src="obj/gta_tree_palm.txd" />
+    <file type="client" src="obj/hub_alpha.txd" />
+    <file type="client" src="obj/icons4.txd" />
+    <file type="client" src="obj/idlewood6_detail.txd" />
+    <file type="client" src="obj/jeffers4_lae.txd" />
+    <file type="client" src="obj/lae2roads.txd" />
+    <file type="client" src="obj/lae2roadscoast.txd" />
+    <file type="client" src="obj/lae2roadshub.txd" />
+    <file type="client" src="obj/laeroads.txd" />
+    <file type="client" src="obj/laeroads2s.txd" />
+    <file type="client" src="obj/lahillsla_roads.txd" />
+    <file type="client" src="obj/lahillslaroads.txd" />
+    <file type="client" src="obj/lahillsroads6.txd" />
+    <file type="client" src="obj/lahillsroadscoast.txd" />
+    <file type="client" src="obj/lan2freeway.txd" />
+    <file type="client" src="obj/landlae2e.txd" />
+    <file type="client" src="obj/lanroad.txd" />
+    <file type="client" src="obj/lasground2_las2.txd" />
+    <file type="client" src="obj/lasground_las2.txd" />
+    <file type="client" src="obj/lasraodnshops.txd" />
+    <file type="client" src="obj/lasroads_las.txd" />
+    <file type="client" src="obj/lasroads_las2.txd" />
+    <file type="client" src="obj/lawnburg.txd" />
+    <file type="client" src="obj/lawnshite2n.txd" />
+    <file type="client" src="obj/lee_bdupsflat.txd" />
+    <file type="client" src="obj/lod3_las.txd" />
+    <file type="client" src="obj/lodch1a1_las01.dff" />
+    <file type="client" src="obj/loddaisy1.dff" />
+    <file type="client" src="obj/loddaisy2.dff" />
+    <file type="client" src="obj/lodfreeway6_lan2.dff" />
+    <file type="client" src="obj/lodfreeway7_lan.dff" />
+    <file type="client" src="obj/mulhouslahills.txd" />
+    <file type="client" src="obj/mullho03_lahills.txd" />
+    <file type="client" src="obj/mullho05_lahills.txd" />
+    <file type="client" src="obj/paracx.txd" />
+    <file type="client" src="obj/particle.txd" />
+    <file type="client" src="obj/picture_frame.txd" />
+    <file type="client" src="obj/piera_law2.txd" />
+    <file type="client" src="obj/pierb_law2.txd" />
+    <file type="client" src="obj/pierc_law2.txd" />
+    <file type="client" src="obj/proc_rub.txd" />
+    <file type="client" src="obj/roadlan2.txd" />
+    <file type="client" src="obj/roads_cunte.txd" />
+    <file type="client" src="obj/roads_lahills.txd" />
+    <file type="client" src="obj/roads_law.txd" />
+    <file type="client" src="obj/roads_lawn.txd" />
+    <file type="client" src="obj/roads_tunnellahills.txd" />
+    <file type="client" src="obj/roadslahills.txd" />
+    <file type="client" src="obj/ryder_holes.dff" />
+    <file type="client" src="obj/ryderholes.txd" />
+    <file type="client" src="obj/sfsroads.txd" />
+    <file type="client" src="obj/sjmpalm.dff" />
+    <file type="client" src="obj/sjmpalmbig.dff" />
+    <file type="client" src="obj/sjmpalmbigpv.dff" />
+    <file type="client" src="obj/sjmpalmtall.dff" />
+    <file type="client" src="obj/sprunkworks.txd" />
+    <file type="client" src="obj/stapl.txd" />
+    <file type="client" src="obj/statueDC.txd" />
+    <file type="client" src="obj/statueDC1.dff" />
+    <file type="client" src="obj/statueDC2.dff" />
+    <file type="client" src="obj/stormdrain_las2.txd" />
+    <file type="client" src="obj/sultan1.txd" />
+    <file type="client" src="obj/sultan2.txd" />
+    <file type="client" src="obj/sultan3.txd" />
+    <file type="client" src="obj/swank_console.dff" />
+    <file type="client" src="obj/veg_palm01.dff" />
+    <file type="client" src="obj/veg_palm02.dff" />
+    <file type="client" src="obj/veg_palm03.dff" />
+    <file type="client" src="obj/veg_palm04.dff" />
+    <file type="client" src="obj/veg_palmbig14.dff" />
+    <file type="client" src="obj/veg_palmkb13.dff" />
+    <file type="client" src="obj/veg_palmkb5.dff" />
+    <file type="client" src="obj/veg_palmkbb11.dff" />
+    <file type="client" src="obj/veg_palwee01.dff" />
+    <file type="client" src="obj/veg_palwee02.dff" />
+    <file type="client" src="obj/veg_palwee03.dff" />
+    <file type="client" src="obj/vegasroads.txd" />
+    <file type="client" src="obj/vgnbball.txd" />
+    <file type="client" src="obj/vgnbballsign2.txd" />
+    <file type="client" src="obj/vgnboiga1.txd" />
+    <file type="client" src="obj/vgs_palm01.dff" />
+    <file type="client" src="obj/vgs_palm02.dff" />
+    <file type="client" src="obj/vgs_palm03.dff" />
+    <file type="client" src="obj/vgs_palm04.dff" />
+    <file type="client" src="obj/vgs_palmvtall.dff" />
+    <file type="client" src="obj/vgsn_nitree.txd" />
+    <file type="client" src="obj/vgsn_nitree_b01.dff" />
+    <file type="client" src="obj/vgsn_nitree_b02.dff" />
+    <file type="client" src="obj/vgsn_nitree_g01.dff" />
+    <file type="client" src="obj/vgsn_nitree_g02.dff" />
+    <file type="client" src="obj/vgsn_nitree_r01.dff" />
+    <file type="client" src="obj/vgsn_nitree_r02.dff" />
+    <file type="client" src="obj/vgsn_nitree_y01.dff" />
+    <file type="client" src="obj/vgsn_nitree_y02.dff" />
+    <file type="client" src="obj/vgwestboiga1.txd" />
+    <file type="client" src="obj/vinesign1_cunte01.dff" />
+    <file type="client" src="obj/wg_r_c_s.dff" />
+    <file type="client" src="obj/wiresetc2_las.txd" />
+    <file type="client" src="obj/wiresetc_las.txd" />
+    <file type="client" src="obj/wiresetc_las2.txd" />
+    <file type="client" src="skirts/bnt_b_sc_l.dff" />
+    <file type="client" src="skirts/bnt_b_sc_m.dff" />
+    <file type="client" src="skirts/bnt_b_sc_p_l.dff" />
+    <file type="client" src="skirts/bnt_b_sc_p_m.dff" />
+    <file type="client" src="skirts/bntl_b_ov.dff" />
+    <file type="client" src="skirts/bntl_b_sq.dff" />
+    <file type="client" src="skirts/bntr_b_ov.dff" />
+    <file type="client" src="skirts/bntr_b_sq.dff" />
+    <file type="client" src="skirts/exh_a_s.dff" />
+    <file type="client" src="skirts/exh_b_l.dff" />
+    <file type="client" src="skirts/exh_b_m.dff" />
+    <file type="client" src="skirts/exh_b_s.dff" />
+    <file type="client" src="skirts/exh_b_t.dff" />
+    <file type="client" src="skirts/exh_b_ts.dff" />
+    <file type="client" src="skirts/exh_c_s.dff" />
+    <file type="client" src="skirts/fbmp_a_s.dff" />
+    <file type="client" src="skirts/fbmp_c_s.dff" />
+    <file type="client" src="skirts/lgt_b_rspt.dff" />
+    <file type="client" src="skirts/lgt_b_sspt.dff" />
+    <file type="client" src="skirts/nto_b_l.dff" />
+    <file type="client" src="skirts/nto_b_s.dff" />
+    <file type="client" src="skirts/nto_b_tw.dff" />
+    <file type="client" src="skirts/rbmp_a_s.dff" />
+    <file type="client" src="skirts/rf_a_s.dff" />
+    <file type="client" src="skirts/rf_b_sc_r.dff" />
+    <file type="client" src="skirts/rf_c_s.dff" />
+    <file type="client" src="skirts/spl_b_bab_m.dff" />
+    <file type="client" src="skirts/spl_b_bar_l.dff" />
+    <file type="client" src="skirts/spl_b_bar_m.dff" />
+    <file type="client" src="skirts/spl_b_bbb_m.dff" />
+    <file type="client" src="skirts/spl_b_bbr_l.dff" />
+    <file type="client" src="skirts/spl_b_bbr_m.dff" />
+    <file type="client" src="skirts/spl_b_mab_m.dff" />
+    <file type="client" src="skirts/spl_b_mar_m.dff" />
+    <file type="client" src="skirts/spl_c_s_b.dff" />
+    <file type="client" src="skirts/wg_l_a_s.dff" />
+    <file type="client" src="skirts/wg_l_b_ssk.dff" />
+    <file type="client" src="skirts/wg_l_c_s.dff" />
+    <file type="client" src="skirts/wg_r_a_s.dff" />
+    <file type="client" src="skirts/wg_r_b_ssk.dff" />
+    <file type="client" src="skirts/wg_r_c_s.dff" />
+</meta>
